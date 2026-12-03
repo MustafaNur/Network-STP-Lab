@@ -1,0 +1,30 @@
+enable
+configure terminal
+hostname S1
+
+vlan 10
+ name VLAN10
+vlan 20
+ name VLAN20
+exit
+
+interface range fa0/1 - 2
+ switchport mode trunk
+ no shutdown
+exit
+
+interface range fa0/3 - 4
+ switchport mode access
+ switchport access vlan 10
+ no shutdown
+exit
+
+interface range fa0/5 - 6
+ switchport mode access
+ switchport access vlan 20
+ no shutdown
+exit
+
+spanning-tree vlan 10 root primary
+end
+write
